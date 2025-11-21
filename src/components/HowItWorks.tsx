@@ -14,7 +14,7 @@ const StepCard = ({ number, title, description, isActive, onClick }: StepCardPro
   return (
     <div 
       className={cn(
-        "rounded-xl p-6 cursor-pointer transition-all duration-500 border",
+        "rounded-xl p-6 cursor-pointer transition-all duration-500 border-[0.5px]",
         isActive 
           ? "bg-white shadow-elegant border-pulse-200" 
           : "bg-white/50 hover:bg-white/80 border-transparent"

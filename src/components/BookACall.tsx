@@ -77,15 +77,17 @@ const BookACall = () => {
           <p className="text-xl text-gray-700 dark:text-gray-300 mb-10 text-left">
             {t('bookACall.description')}
           </p>
-          
-          {/* Cal.com Calendar Embed */}
-          <div className="w-full rounded-lg overflow-hidden shadow-lg bg-white dark:bg-dark-900">
-            <div 
-              ref={calRef}
-              style={{ width: '100%', height: '100%', overflow: 'scroll', minHeight: '700px' }} 
-              id="my-cal-inline-49x-ai-sprint-konzultacio"
-            />
-          </div>
+        </div>
+      </div>
+      
+      {/* Cal.com Calendar Embed - Full Width, outside container */}
+      <div className="w-screen relative z-10 mt-10" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)' }}>
+        <div className="w-full rounded-lg overflow-hidden shadow-lg bg-white dark:bg-black px-4 sm:px-6 lg:px-8">
+          <div 
+            ref={calRef}
+            style={{ width: '100%', height: '100%', overflow: 'scroll', minHeight: '700px' }} 
+            id="my-cal-inline-49x-ai-sprint-konzultacio"
+          />
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ const DetailsSection = () => {
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
         <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2">
           {/* Left Card - The Details */}
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-elegant border border-transparent dark:border-white">
+          <div className="group rounded-2xl sm:rounded-3xl overflow-hidden shadow-elegant border-[0.5px] border-transparent dark:border-white transition-all duration-300 hover:shadow-elegant-hover hover:translate-y-[-5px] dark:hover:shadow-elegant-hover dark:hover:translate-y-[-5px] lg:hover:bg-gradient-to-br lg:hover:from-white lg:hover:to-pulse-50 dark:lg:hover:!bg-black">
             {/* Card Header with background image instead of gradient */}
             <div className="relative h-48 sm:h-64 p-6 sm:p-8 flex items-end" style={{
             backgroundImage: "url('/background-section3.png')",
@@ -21,7 +21,7 @@ const DetailsSection = () => {
             </div>
             
             {/* Card Content */}
-            <div className="bg-white dark:bg-dark-900 p-4 sm:p-8 border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+            <div className="bg-white dark:bg-black p-4 sm:p-8 border border-gray-200 dark:border-black transition-colors duration-300 lg:group-hover:bg-white/95 dark:lg:group-hover:bg-black">
               <div className="space-y-4 sm:space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-dark-900 dark:bg-white flex items-center justify-center flex-shrink-0">
@@ -30,8 +30,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.beforeBullet1')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.beforeBullet1')}</span>
                     </div>
                   </div>
                 </div>
@@ -43,8 +43,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.beforeBullet2')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.beforeBullet2')}</span>
                     </div>
                   </div>
                 </div>
@@ -56,8 +56,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.beforeBullet3')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.beforeBullet3')}</span>
                     </div>
                   </div>
                 </div>
@@ -69,8 +69,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.beforeBullet4')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.beforeBullet4')}</span>
                     </div>
                   </div>
                 </div>
@@ -82,8 +82,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.beforeBullet5')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.beforeBullet5')}</span>
                     </div>
                   </div>
                 </div>
@@ -92,7 +92,7 @@ const DetailsSection = () => {
           </div>
 
           {/* Right Card - After Outcomes */}
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-elegant border border-transparent dark:border-white">
+          <div className="group rounded-2xl sm:rounded-3xl overflow-hidden shadow-elegant border-[0.5px] border-transparent dark:border-white transition-all duration-300 hover:shadow-elegant-hover hover:translate-y-[-5px] dark:hover:shadow-elegant-hover dark:hover:translate-y-[-5px] lg:hover:bg-gradient-to-br lg:hover:from-white lg:hover:to-pulse-50 dark:lg:hover:!bg-black">
             {/* Card Header with background image instead of gradient */}
             <div className="relative h-48 sm:h-64 p-6 sm:p-8 flex flex-col items-start" style={{
             backgroundImage: "url('/background-section1.png')",
@@ -105,7 +105,7 @@ const DetailsSection = () => {
             </div>
             
             {/* Card Content - Bullets */}
-            <div className="bg-white dark:bg-dark-900 p-4 sm:p-8 border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+            <div className="bg-white dark:bg-black p-4 sm:p-8 border border-gray-200 dark:border-black transition-colors duration-300 lg:group-hover:bg-white/95 dark:lg:group-hover:bg-black">
               <div className="space-y-4 sm:space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-dark-900 dark:bg-white flex items-center justify-center flex-shrink-0">
@@ -114,8 +114,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.afterBullet1')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.afterBullet1')}</span>
                     </div>
                   </div>
                 </div>
@@ -127,8 +127,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.afterBullet2')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.afterBullet2')}</span>
                     </div>
                   </div>
                 </div>
@@ -140,8 +140,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.afterBullet3')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.afterBullet3')}</span>
                     </div>
                   </div>
                 </div>
@@ -153,8 +153,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.afterBullet4')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.afterBullet4')}</span>
                     </div>
                   </div>
                 </div>
@@ -166,8 +166,8 @@ const DetailsSection = () => {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-dark-800/80 backdrop-blur-sm border border-gray-100 dark:border-dark-700">
-                      <span className="text-base font-semibold text-gray-900 dark:text-white">{t('details.afterBullet5')}</span>
+                    <div className="p-3 rounded-lg bg-gray-50/80 dark:bg-black backdrop-blur-sm border border-gray-100 dark:border-transparent dark:shadow-none">
+                      <span className="text-base font-normal text-gray-900 dark:text-white">{t('details.afterBullet5')}</span>
                     </div>
                   </div>
                 </div>

@@ -23,7 +23,7 @@ const ImageShowcaseSection = () => {
               className="w-full h-auto object-cover"
             />
           </div>
-          <div className="bg-white dark:bg-dark-900 p-4 sm:p-8 transition-colors duration-300">
+          <div className="bg-white dark:bg-black p-4 sm:p-8 transition-colors duration-300">
             <h3 className="text-xl sm:text-2xl font-display font-semibold mb-3 sm:mb-4 text-gray-900 dark:text-white">Next Generation Robotics</h3>
             <p className="text-gray-700 dark:text-gray-300 text-sm sm:text-base">
               Built with precision engineering and sophisticated AI, our robots seamlessly 

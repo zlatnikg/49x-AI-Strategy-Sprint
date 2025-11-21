@@ -8,6 +8,7 @@ import DetailsSection from "@/components/DetailsSection";
 import ImageShowcaseSection from "@/components/ImageShowcaseSection";
 import Features from "@/components/Features";
 import Testimonials from "@/components/Testimonials";
+import FAQ from "@/components/FAQ";
 import BookACall from "@/components/BookACall";
 import MadeByHumans from "@/components/MadeByHumans";
 import Footer from "@/components/Footer";
@@ -59,16 +60,17 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white dark:bg-black">
       <Navbar />
-      <main className="space-y-4 sm:space-y-8"> {/* Reduced space on mobile */}
+      <main className="space-y-4 sm:space-y-8 bg-white dark:bg-black"> {/* Reduced space on mobile */}
         <Hero />
-        <HumanoidSection />
         <SpecsSection />
+        <HumanoidSection />
         <DetailsSection />
         <ImageShowcaseSection />
         <Features />
         <Testimonials />
+        <FAQ />
         <BookACall />
         {/* MadeByHumans component hidden - uncomment to restore */}
         {/* <MadeByHumans /> */}

@@ -1,14 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
-import LottieAnimation from "./LottieAnimation";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Hero = () => {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
-  const [lottieData, setLottieData] = useState<any>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -24,18 +22,11 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
-    fetch('/loop-header.lottie')
-      .then(response => response.json())
-      .then(data => setLottieData(data))
-      .catch(error => console.error("Error loading Lottie animation:", error));
-  }, []);
-
-  useEffect(() => {
     // Skip effect on mobile
     if (isMobile) return;
     
     const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current || !imageRef.current) return;
+      if (!containerRef.current || !videoRef.current) return;
       
       const {
         left,
@@ -46,12 +37,13 @@ const Hero = () => {
       const x = (e.clientX - left) / width - 0.5;
       const y = (e.clientY - top) / height - 0.5;
 
-      imageRef.current.style.transform = `perspective(1000px) rotateY(${x * 2.5}deg) rotateX(${-y * 2.5}deg) scale3d(1.02, 1.02, 1.02)`;
+      // Apply a subtle 3D tilt without changing the base layout size
+      videoRef.current.style.transform = `perspective(1000px) rotateY(${x * 2.5}deg) rotateX(${-y * 2.5}deg) scale3d(1.02, 1.02, 1.02)`;
     };
     
     const handleMouseLeave = () => {
-      if (!imageRef.current) return;
-      imageRef.current.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)`;
+      if (!videoRef.current) return;
+      videoRef.current.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)`;
     };
     
     const container = containerRef.current;
@@ -89,32 +81,36 @@ const Hero = () => {
   
   return (
     <section 
-      className="overflow-hidden relative bg-cover" 
+      className="overflow-hidden relative bg-cover flex items-center" 
       id="hero" 
       style={{
         backgroundImage: 'url("/Header-background.webp")',
         backgroundPosition: 'center 30%', 
-        padding: isMobile ? '100px 12px 40px' : '120px 20px 60px'
+        minHeight: '100vh',
+        paddingTop: isMobile ? '140px' : '160px',
+        paddingBottom: isMobile ? '40px' : '60px',
+        paddingLeft: isMobile ? '12px' : '20px',
+        paddingRight: isMobile ? '12px' : '20px'
       }}
     >
-      <div className="absolute -top-[10%] -right-[5%] w-1/2 h-[70%] bg-pulse-gradient opacity-20 blur-3xl rounded-full"></div>
-      
-      <div className="container px-4 sm:px-6 lg:px-8" ref={containerRef}>
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-center">
-          <div className="w-full lg:w-1/2">
+      <div className="container px-4 sm:px-6 lg:px-8 w-full" ref={containerRef}>
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-center h-full">
+          <div className="w-full lg:w-1/2 flex flex-col justify-center">
             <div 
-              className="pulse-chip mb-3 sm:mb-6 opacity-0 animate-fade-in" 
+              className="mb-3 sm:mb-6 opacity-0 animate-fade-in inline-block" 
               style={{ animationDelay: "0.1s" }}
             >
-              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-pulse-500 text-white mr-2">01</span>
-              <span>Cél</span>
+              <div className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-pulse-100 dark:bg-pulse-900/30 text-pulse-600 dark:text-pulse-400 border border-pulse-200 dark:border-pulse-800">
+                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-pulse-500 text-white mr-2">01</span>
+                <span>Cél</span>
+              </div>
             </div>
             
             <h1 
               className="section-title text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight opacity-0 animate-fade-in text-black dark:text-black" 
               style={{ animationDelay: "0.3s" }}
             >
-              {t('hero.title')}. {t('hero.subtitle')}.
+              {t('hero.title')}
             </h1>
             
             <p 
@@ -130,7 +126,7 @@ const Hero = () => {
             >
               <a 
                 href="#book-a-call" 
-                className="flex items-center justify-center group w-full sm:w-auto text-center bg-[#FE5C02] hover:bg-white hover:text-[#FE5C02] text-white rounded-full cursor-pointer text-sm leading-5 py-4 px-6 border border-white transition-all duration-300" 
+                className="flex items-center justify-center group w-full sm:w-auto text-center bg-[#FE5C02] hover:bg-white hover:text-[#FE5C02] text-white rounded-full cursor-pointer text-sm font-normal py-3 px-5 border border-white transition-all duration-300" 
               >
                 {t('hero.cta')}
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -138,31 +134,20 @@ const Hero = () => {
             </div>
           </div>
           
-          <div className="w-full lg:w-1/2 relative mt-6 lg:mt-0">
-            {lottieData ? (
-              <div className="relative z-10 animate-fade-in scale-[0.81]" style={{ animationDelay: "0.9s" }}>
-                <LottieAnimation 
-                  animationPath={lottieData} 
-                  className="w-full h-auto max-w-lg mx-auto"
-                  loop={true}
-                  autoplay={true}
-                />
-              </div>
-            ) : (
-              <>
-              <div className="absolute inset-0 bg-gray-200/50 dark:bg-dark-900 rounded-2xl sm:rounded-3xl -z-10 shadow-xl scale-[0.85] dark:scale-100"></div>
-              <div className="relative transition-all duration-500 ease-out overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl scale-[0.81]">
-                <img 
-                  ref={imageRef} 
-                  src="/lovable-uploads/5663820f-6c97-4492-9210-9eaa1a8dc415.png" 
-                  alt="Atlas Robot" 
-                  className="w-full h-auto object-cover transition-transform duration-500 ease-out" 
-                  style={{ transformStyle: 'preserve-3d' }} 
-                />
-                <div className="absolute inset-0" style={{ backgroundImage: 'url("/hero-image.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', mixBlendMode: 'overlay', opacity: 0.5 }}></div>
-              </div>
-              </>
-            )}
+          <div className="w-full lg:w-1/2 relative mt-6 lg:mt-0 flex justify-center items-center h-full">
+            <div className="relative max-w-md w-full transition-all duration-500 ease-out overflow-hidden rounded-2xl sm:rounded-3xl animate-fade-in" style={{ animationDelay: "0.9s" }}>
+              <video 
+                ref={videoRef}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-[65%] h-auto object-cover transition-transform duration-500 ease-out mx-auto rounded-2xl sm:rounded-3xl"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                <source src="https://res.cloudinary.com/dc1iuuikv/video/upload/v1763679386/WS01_wsaiw6.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </div>
       </div>
