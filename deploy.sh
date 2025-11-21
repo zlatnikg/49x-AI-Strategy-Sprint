@@ -9,6 +9,7 @@ set -e  # Exit on error
 BUCKET_NAME="sprint.49x.ai"
 REGION="eu-central-1"
 DIST_DIR="dist"
+CLOUDFRONT_DISTRIBUTION_ID="EN8CTD3FKS97B"
 
 echo "🚀 Starting deployment to sprint.49x.ai..."
 
@@ -104,7 +105,19 @@ aws s3 cp "$DIST_DIR/index.html" "s3://$BUCKET_NAME/index.html" \
 
 echo "✅ Files uploaded successfully"
 
-# Step 4: Display website information
+# Step 4: Invalidate CloudFront cache
+if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+    echo "🔄 Invalidating CloudFront cache..."
+    INVALIDATION_ID=$(aws cloudfront create-invalidation \
+        --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+        --paths "/*" \
+        --query 'Invalidation.Id' \
+        --output text)
+    echo "✅ CloudFront invalidation created: $INVALIDATION_ID"
+    echo "   (Cache invalidation may take a few minutes to complete)"
+fi
+
+# Step 5: Display website information
 echo ""
 echo "✅ Deployment completed successfully!"
 echo ""
@@ -120,5 +133,11 @@ echo "   3. Wait for DNS propagation (can take a few minutes to hours)"
 echo ""
 echo "   Or use Route 53/CloudFront for HTTPS support and better performance"
 echo ""
-echo "🌐 Your site will be available at: http://sprint.49x.ai"
-echo "   (after DNS propagation)"
+if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+    echo "☁️  CloudFront Distribution ID: $CLOUDFRONT_DISTRIBUTION_ID"
+    echo "🌐 Your site will be available at: https://sprint.49x.ai"
+    echo "   (via CloudFront - HTTPS enabled)"
+else
+    echo "🌐 Your site will be available at: http://sprint.49x.ai"
+    echo "   (after DNS propagation)"
+fi

@@ -69,7 +69,8 @@ const Index = () => {
         <DetailsSection />
         <ImageShowcaseSection />
         <Features />
-        <Testimonials />
+        {/* Testimonials component hidden - uncomment to restore */}
+        {/* <Testimonials /> */}
         <FAQ />
         <BookACall />
         {/* MadeByHumans component hidden - uncomment to restore */}
