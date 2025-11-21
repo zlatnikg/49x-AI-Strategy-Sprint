@@ -74,14 +74,14 @@ const BookACall = () => {
           </div>
           
           <h2 className="text-5xl font-display font-bold mb-4 text-left text-gray-900 dark:text-white">{t('bookACall.title')}</h2>
-          <p className="text-xl text-gray-700 dark:text-gray-300 mb-10 text-left">
+          <p className="text-xl text-gray-700 dark:text-gray-300 mb-6 text-left">
             {t('bookACall.description')}
           </p>
         </div>
       </div>
       
       {/* Cal.com Calendar Embed - Full Width, outside container */}
-      <div className="w-screen relative z-10 mt-10" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)' }}>
+      <div className="w-screen relative z-10 mt-4" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)' }}>
         <div className="w-full rounded-lg overflow-hidden shadow-lg bg-white dark:bg-black px-4 sm:px-6 lg:px-8">
           <div 
             ref={calRef}
