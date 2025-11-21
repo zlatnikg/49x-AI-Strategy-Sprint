@@ -7,7 +7,9 @@ const Hero = () => {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [videoHeight, setVideoHeight] = useState<string | number>('auto');
 
   useEffect(() => {
     // Check if mobile on mount and when window resizes
@@ -78,6 +80,49 @@ const Hero = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isMobile]);
+
+  // Capture video height when it loads to maintain it when width increases
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = videoContainerRef.current;
+    if (!video || !container || isMobile) return;
+
+    const calculateAndSetHeight = () => {
+      // Get video's natural aspect ratio
+      const aspectRatio = video.videoHeight / video.videoWidth;
+      
+      // Calculate what the height would be at 65% width (original)
+      const containerWidth = container.offsetWidth;
+      const originalWidth = containerWidth * 0.65;
+      const originalHeight = originalWidth * aspectRatio;
+      
+      // Set this as the fixed height
+      setVideoHeight(`${originalHeight}px`);
+    };
+
+    const handleLoadedMetadata = () => {
+      calculateAndSetHeight();
+    };
+
+    if (video.readyState >= 1) {
+      calculateAndSetHeight();
+    } else {
+      video.addEventListener('loadedmetadata', handleLoadedMetadata);
+    }
+
+    // Also recalculate on resize
+    const handleResize = () => {
+      if (video.readyState >= 1) {
+        calculateAndSetHeight();
+      }
+    };
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [isMobile]);
   
   return (
     <section 
@@ -135,15 +180,15 @@ const Hero = () => {
           </div>
           
           <div className="w-full lg:w-1/2 relative mt-6 lg:mt-0 flex justify-center items-center h-full">
-            <div className="relative max-w-md w-full transition-all duration-500 ease-out overflow-hidden rounded-2xl sm:rounded-3xl animate-fade-in" style={{ animationDelay: "0.9s" }}>
+            <div ref={videoContainerRef} className="relative max-w-md w-full transition-all duration-500 ease-out overflow-hidden rounded-2xl sm:rounded-3xl animate-fade-in" style={{ animationDelay: "0.9s" }}>
               <video 
                 ref={videoRef}
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="w-[65%] h-auto object-cover transition-transform duration-500 ease-out mx-auto rounded-2xl sm:rounded-3xl"
-                style={{ transformStyle: 'preserve-3d' }}
+                className="w-[78%] object-cover transition-transform duration-500 ease-out mx-auto rounded-2xl sm:rounded-3xl"
+                style={{ transformStyle: 'preserve-3d', height: videoHeight }}
               >
                 <source src="https://res.cloudinary.com/dc1iuuikv/video/upload/v1763679386/WS01_wsaiw6.mp4" type="video/mp4" />
               </video>
